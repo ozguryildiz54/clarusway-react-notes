@@ -1,0 +1,70 @@
+@import "../../scss/variables";
+
+@import "../../scss/mixins";
+
+.ürün-list {
+  margin: 1rem;
+  
+//   display: flex;
+//   flex-wrap: wrap;
+//   justify-content: space-evenly;
+//   align-items: center;
+//   gap: 2rem;
+//  flex-direction: row;
+
+@include flexxx(row,space-evenly,2rem);
+
+  .card {
+    width: 350px;
+    height: $cardHeight;
+    position: relative;
+
+    overflow: hidden;
+    // taşanları gizle
+
+    .price {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: $cardBgColor;
+      color: $cardColor;
+      padding: $cardPadding;
+      font-size: 0.9rem;
+      border-radius: $borderRadius;
+
+      z-index: 2;
+    }
+    img {
+      width: 100%;
+      height: $cardHeight;
+      border-radius: $borderRadius;
+      filter: sepia(100%);
+      // img lerin renklerini aynı yapar sarartır
+    }
+
+    &_child {
+      width: 100%;
+      position: absolute;
+      bottom: 0;
+      font-size: 1.2rem;
+      padding: $cardPadding;
+      border-radius: $borderRadius;
+      background-color: $cardBgColor;
+      color: darken(white, 50%);
+      //verilen color u silikleştirir, burada rengini açtı
+      transform: translateX(100%);
+      //tamamen sağa kay
+      transition: transform 0.7s;
+    }
+
+    &:hover img {
+      filter: none;
+    }
+
+    &:hover .card_child {
+      transform: translateX(0%);
+      // başlangıç a geri dön
+    }
+  }
+}
